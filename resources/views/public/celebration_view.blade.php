@@ -328,6 +328,511 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
+    .stationery-card {
+      position: relative;
+      background: linear-gradient(180deg, #fff8f2 0%, #fff1e5 100%);
+      border: 1px solid rgba(255, 189, 202, 0.45);
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(171, 74, 120, 0.12);
+      padding: 1.75rem;
+    }
+    .stationery-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.7), transparent 18%),
+                  radial-gradient(circle at bottom right, rgba(255,221,235,0.52), transparent 22%);
+      pointer-events: none;
+    }
+    .stationery-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .stationery-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 222, 232, 0.95);
+      border: 1px solid rgba(255, 183, 205, 0.6);
+      color: #a23c6b;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .stationery-title {
+      margin: 0;
+      font-size: 1.85rem;
+      line-height: 1.1;
+      color: #7a1f55;
+    }
+    .stationery-subtitle {
+      margin: 0;
+      color: #8f3c6b;
+      font-size: 1rem;
+      opacity: 0.92;
+    }
+    .envelope-scene {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      justify-items: center;
+      text-align: center;
+    }
+    .envelope-shell {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 280px;
+      border-radius: 28px;
+      background: linear-gradient(140deg, #f9dce8 8%, #e7d7f6 42%, #daf5e8 100%);
+      border: 1px solid rgba(255, 214, 141, 0.38);
+      box-shadow: 0 34px 90px rgba(183, 88, 141, 0.14), inset 0 0 0 1px rgba(255, 244, 226, 0.15);
+      overflow: hidden;
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+      perspective: 1300px;
+      transform-style: preserve-3d;
+      animation: envelope-bob 5s ease-in-out infinite;
+    }
+    .envelope-shell:hover {
+      box-shadow: 0 40px 110px rgba(183, 88, 141, 0.2), inset 0 0 0 1px rgba(255, 243, 219, 0.22);
+    }
+    .envelope-shell.open {
+      transform: translateY(-10px);
+      animation-play-state: paused;
+    }
+    .envelope-shell::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top center, rgba(255,255,255,0.66), transparent 16%),
+                  repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(255,255,255,0.14) 4px, rgba(255,255,255,0.14) 6px),
+                  linear-gradient(135deg, rgba(255, 240, 210, 0.16), transparent 35%);
+      pointer-events: none;
+    }
+    .envelope-shell .envelope-flap {
+      position: absolute;
+      top: -44%;
+      left: 0;
+      width: 100%;
+      height: 120%;
+      background: linear-gradient(180deg, #f4e7f1 0%, #e8f0f6 36%, #f4dde5 100%);
+      border-radius: 0 0 48% 48% / 0 0 120% 120%;
+      border-bottom: 1px solid rgba(255, 223, 155, 0.6);
+      transform-origin: center top;
+      transition: transform 1.4s cubic-bezier(.22,.9,.3,1), box-shadow 1.4s ease;
+      box-shadow: inset 0 2px 18px rgba(255,255,255,0.88);
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+      z-index: 5;
+    }
+    .envelope-shell.open .envelope-flap {
+      transform: translateY(78%) rotateX(66deg);
+      box-shadow: inset 0 2px 14px rgba(0,0,0,0.08);
+    }
+    .envelope-shell .envelope-paper {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      width: 84%;
+      max-width: 470px;
+      transform: translate(-50%, 100%) rotate(-0.5deg);
+      transition: transform 1.4s cubic-bezier(.22,.9,.3,1), opacity 1s ease;
+      opacity: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .envelope-shell.open .envelope-paper {
+      transform: translate(-50%, 10%) rotate(-0.5deg);
+      opacity: 1;
+    }
+    .envelope-shell .paper-sheet {
+      position: relative;
+      background: linear-gradient(180deg, #fffdfc 0%, #fdf7f5 100%);
+      border-radius: 30px;
+      padding: 1.5rem 1.5rem 1.7rem;
+      border: 1px solid rgba(255,235,199,0.82);
+      box-shadow: 0 24px 60px rgba(153, 67, 108, 0.12), inset 0 0 0 1px rgba(255, 222, 171, 0.18);
+      overflow: hidden;
+    }
+    .envelope-shell .paper-sheet::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.7), transparent 15%),
+                  linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 40%);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .envelope-shell .paper-border {
+      position: absolute;
+      inset: 1.1rem;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 190, 217, 0.7);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.55);
+      pointer-events: none;
+    }
+    .envelope-shell .paper-copy {
+      position: relative;
+      color: #543048;
+      z-index: 1;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+    .envelope-shell .paper-heading {
+      margin: 0 0 0.75rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #8f376f;
+      letter-spacing: 0.02em;
+    }
+    .envelope-shell .paper-copy p {
+      margin: 0;
+      color: #5c3246;
+      opacity: 0.92;
+    }
+    .envelope-shell .stamp {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 30% 30%, #ffe3ef 0%, #ff8bbb 55%, #d14281 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      box-shadow: 0 14px 28px rgba(215, 82, 129, 0.24);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+    .envelope-shell .address-block {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      color: #65304d;
+      z-index: 2;
+    }
+    .envelope-shell .address-block strong {
+      display: block;
+      color: #4a203c;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .envelope-shell .address-block .address-title {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      color: #8a4c73;
+      opacity: 0.85;
+      margin-bottom: 0.25rem;
+    }
+    .envelope-shell .seal {
+      position: absolute;
+      bottom: 20px;
+      right: 22px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe0f0 0%, #e74d95 100%);
+      box-shadow: 0 14px 30px rgba(212, 64, 112, 0.18);
+      border: 1px solid rgba(255,255,255,0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.35rem;
+      z-index: 2;
+    }
+    .envelope-open {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 1.8rem;
+      border-radius: 32px;
+      background: linear-gradient(180deg, #fff8f1 0%, #fef0e8 100%);
+      border: 1px solid rgba(255,176,191,0.35);
+      box-shadow: 0 24px 62px rgba(171, 71, 111, 0.12);
+      overflow: hidden;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      pointer-events: none;
+    }
+    .envelope-open.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .open-envelope-btn {
+      margin: 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 210px;
+      border-radius: 999px;
+      padding: 0.95rem 1.6rem;
+      border: 1px solid rgba(255, 164, 185, 0.65);
+      background: #fff;
+      color: #b52b63;
+      box-shadow: 0 12px 30px rgba(231, 109, 160, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .open-envelope-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(231, 109, 160, 0.17);
+    }
+    .open-envelope-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, #ffe3ef, #fff3f3);
+      border-color: rgba(235, 169, 195, 0.85);
+      color: #8f325f;
+    }
+    .stationery-note {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .stationery-note .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .stationery-note .detail-card {
+      border-radius: 24px;
+      padding: 1rem 1.2rem;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(255, 204, 217, 0.65);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);
+    }
+    .stationery-note .detail-card strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #9d3c6b;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+    .stationery-note .detail-card span {
+      display: block;
+      color: #5a2f45;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    .stationery-note .message-copy {
+      color: #4d2d3f;
+      line-height: 1.85;
+      font-size: 1rem;
+    }
+    .stationery-note .message-copy p {
+      margin: 0.9rem 0;
+    }
+    .stationery-note .note-accent {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      color: #b94478;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .stationery-note .note-accent i {
+      font-size: 1.05rem;
+    }
+    .stationery-note .paper-texture {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.55) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .stationery-help {
+      color: #8d4966;
+      font-size: 0.95rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .stationery-note .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .envelope-shell {
+        min-height: 240px;
+      }
+      .stationery-header {
+        text-align: center;
+        justify-content: center;
+      }
+    }
+    @keyframes envelope-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .envelope-shell .address-block .address-title {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      color: #8a4c73;
+      opacity: 0.85;
+      margin-bottom: 0.25rem;
+    }
+    .envelope-shell .seal {
+      position: absolute;
+      bottom: 16px;
+      right: 18px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff8db5 0%, #d8427b 100%);
+      box-shadow: 0 12px 24px rgba(216, 66, 123, 0.2);
+      border: 1px solid rgba(255,255,255,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.3rem;
+    }
+    .envelope-shell .envelope-label {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      padding: 0.6rem 1rem;
+      background: rgba(255,255,255,0.9);
+      border-radius: 999px;
+      color: #9c3e71;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 24px rgba(211, 103, 148, 0.12);
+    }
+    .envelope-open {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 1.8rem;
+      border-radius: 32px;
+      background: linear-gradient(180deg, #fff8f1 0%, #fef0e8 100%);
+      border: 1px solid rgba(255,176,191,0.35);
+      box-shadow: 0 22px 60px rgba(171, 71, 111, 0.12);
+      overflow: hidden;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      pointer-events: none;
+    }
+    .envelope-open.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .open-envelope-btn {
+      margin: 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 210px;
+      border-radius: 999px;
+      padding: 0.95rem 1.6rem;
+      border: 1px solid rgba(255, 164, 185, 0.65);
+      background: #fff;
+      color: #b52b63;
+      box-shadow: 0 12px 30px rgba(231, 109, 160, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .open-envelope-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(231, 109, 160, 0.17);
+    }
+    .stationery-note {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .stationery-note .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .stationery-note .detail-card {
+      border-radius: 24px;
+      padding: 1rem 1.2rem;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(255, 204, 217, 0.65);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);
+    }
+    .stationery-note .detail-card strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #9d3c6b;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+    .stationery-note .detail-card span {
+      display: block;
+      color: #5a2f45;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    .stationery-note .message-copy {
+      color: #4d2d3f;
+      line-height: 1.85;
+      font-size: 1rem;
+    }
+    .stationery-note .message-copy p {
+      margin: 0.9rem 0;
+    }
+    .stationery-note .note-accent {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      color: #b94478;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .stationery-note .note-accent i {
+      font-size: 1.05rem;
+    }
+    .stationery-note .paper-texture {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.55) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .stationery-help {
+      color: #8d4966;
+      font-size: 0.95rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .stationery-note .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .envelope-shell {
+        min-height: 220px;
+      }
+      .stationery-header {
+        text-align: center;
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -381,22 +886,22 @@
     <ul class="nav nav-pills justify-content-center flex-wrap mb-5 pb-2" id="loveTabs" role="tablist">
       <li class="nav-item" role="presentation">
         <button class="nav-link" id="lovezone-tab" data-bs-toggle="pill" data-bs-target="#lovezone" type="button" role="tab">
-          <i class="fas fa-heart me-1"></i>Love Zone 💖
+          <i class="fas fa-heart me-1"></i>Love Zone 
         </button>
       </li>
       <li class="nav-item" role="presentation">
         <button class="nav-link active" id="music-tab" data-bs-toggle="pill" data-bs-target="#music" type="button" role="tab">
-          <i class="fas fa-music me-1"></i>Music 🎵
+          <i class="fas fa-music me-1"></i>Music 
         </button>
       </li>
       <li class="nav-item" role="presentation">
         <button class="nav-link" id="gallery-tab" data-bs-toggle="pill" data-bs-target="#gallery" type="button" role="tab">
-          <i class="fas fa-camera-retro me-1"></i>Gallery 🖼️
+          <i class="fas fa-camera-retro me-1"></i>Gallery 
         </button>
       </li>
       <li class="nav-item" role="presentation">
         <button class="nav-link" id="notes-tab" data-bs-toggle="pill" data-bs-target="#notes" type="button" role="tab">
-          <i class="fas fa-pen-fancy me-1"></i>Notes 📝
+          <i class="fas fa-pen-fancy me-1"></i>Notes 
         </button>
       </li>
     </ul>
@@ -481,32 +986,61 @@
 
       <!-- Notes Panel -->
       <div class="tab-pane fade" id="notes" role="tabpanel">
-        <div class="card-body bg-light rounded-4 shadow-sm p-4 p-md-5" style="background: #fff9fb !important;">
-          
-            <!-- Alert Card (I love you) -->
-            <div class="alert alert-pink border-0 d-flex flex-wrap align-items-center justify-content-between p-4 mb-4">
-              <span class="fs-3 fw-bold romantic-serif"><i class="fas fa-heart me-2"></i>{{ $celebration->love_statement ?? 'I love you ❤️' }}</span>
-              <button id="loveYouTooBtn" class="btn btn-white text-pink rounded-pill px-4 py-2 fw-semibold" style="background: white; border:1px solid var(--primary-color);">
-                <i class="far fa-heart me-1"></i>{{ $celebration->button_text ?? 'I love you too' }}
-              </button>
+        <div class="card-body bg-light rounded-4 shadow-sm p-4 p-md-5 stationery-card">
+          <div class="stationery-header">
+          </div>
+
+          <div class="envelope-scene">
+            <div class="envelope-shell" id="stationeryEnvelope">
+              <div class="envelope-flap"></div>
+              <div class="envelope-paper" id="stationeryPaper">
+                <div class="paper-sheet">
+                  <div class="paper-border"></div>
+                  <div class="paper-copy">
+                    <p class="paper-heading">A special note for you</p>
+                    <!-- <p>{{ $celebration->main_message ?? 'Hi my love, if you ever read this, always remember that you are the most beautiful part of my life.' }}</p> -->
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="envelope-label">Private delivery</div> -->
+              <div class="stamp"><i class="fas fa-heart"></i></div>
+              <div class="envelope-body">
+                <div class="seal">💌</div>
+              </div>
+              <div class="paper-texture"></div>
             </div>
-            
-            <!-- Body text -->
-            <div class="p-3">
-              <p class="fs-5 lh-base" style="color: #3d2b34;">
-                {{ $celebration->main_message ?? 'Hi my love, if you ever read this, always remember that you are the most beautiful part of my life.' }}
-              </p>
-              <p class="mt-3">{{ $celebration->closing_message ?? "You're my today and all of my tomorrows." }}</p>
+
+            <button id="openEnvelopeBtn" class="btn btn-outline-pink open-envelope-btn" type="button" aria-pressed="false">
+              <i class="fas fa-envelope-open"></i> Open the letter
+            </button>
+
+            <div class="envelope-open" id="stationeryNote">
+              <div class="stationery-note">
+                <div class="detail-grid">
+                  <div class="detail-card">
+                    <strong>Special Date</strong>
+                    <span>{{ optional($celebration->created_at)->format('F j, Y') ?: now()->format('F j, Y') }}</span>
+                  </div>
+                  <div class="detail-card">
+                    <strong>From</strong>
+                    <span>{{ $celebration->sender_name ?? 'A secret admirer' }}</span>
+                  </div>
+                  <div class="detail-card">
+                    <strong>For</strong>
+                    <span>{{ $celebration->recipient_name ?? 'You' }}</span>
+                  </div>
+                  <div class="detail-card">
+                    <strong>Style</strong>
+                    <span>{{ ucfirst($celebration->celebration_type ?? 'Romantic stationery') }}</span>
+                  </div>
+                </div>
+
+                <div class="message-copy">
+                  <p>{{ $celebration->main_message ?? 'Hi my love, if you ever read this, always remember that you are the most beautiful part of my life.' }}</p>
+                  <p>{{ $celebration->closing_message ?? "You're my today and all of my tomorrows." }}</p>
+                </div>              
+              </div>
             </div>
-          
-          <!-- Footer centered -->
-          <div class="text-center mt-5">
-            <hr style="color:var(--primary-color); opacity:0.5;">
-            <p class="fw-light fs-5">
-              <i class="fas fa-heart text-pink me-2"></i>
-              {{ $celebration->footer_message ?? 'Made with all my love ❤️' }}
-              <i class="fas fa-heart text-pink ms-2"></i>
-            </p>
           </div>
         </div>
       </div>
@@ -591,6 +1125,34 @@
     //     setTimeout(() => { toastDiv.remove(); }, 3000);
     //   });
     // }
+
+    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+    const stationeryEnvelope = document.getElementById('stationeryEnvelope');
+    const stationeryPaper = document.getElementById('stationeryPaper');
+    const stationeryNote = document.getElementById('stationeryNote');
+    let isEnvelopeOpen = false;
+    if (openEnvelopeBtn && stationeryEnvelope && stationeryPaper && stationeryNote) {
+      const setButton = (open) => {
+        openEnvelopeBtn.innerHTML = open
+          ? '<i class="fas fa-envelope"></i> Close letter'
+          : '<i class="fas fa-envelope-open"></i> Open the letter';
+        openEnvelopeBtn.setAttribute('aria-pressed', String(open));
+      };
+
+      openEnvelopeBtn.addEventListener('click', () => {
+        if (!isEnvelopeOpen) {
+          stationeryEnvelope.classList.add('open');
+          stationeryNote.classList.add('visible');
+          setButton(true);
+          isEnvelopeOpen = true;
+        } else {
+          stationeryEnvelope.classList.remove('open');
+          stationeryNote.classList.remove('visible');
+          setButton(false);
+          isEnvelopeOpen = false;
+        }
+      }); 
+    }
 
     const viewer = document.getElementById('imageViewer');
     const viewerImg = document.getElementById('imageViewerImg');

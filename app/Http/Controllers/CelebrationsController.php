@@ -46,9 +46,9 @@ class CelebrationsController extends Controller
             'subtitle'              => 'nullable|string|max:255',
             'celebration_type'      => 'required|in:birthday,anniversary,valentine,wedding,engagement,graduation,promotion,baby_shower,retirement,mother_day,father_day,christmas,new_year,other',
             'lock_message'          => 'required|string|max:255',
-            'love_message'          => 'required|string',
-            'yes_message'           => 'required|string',
-            'no_message'            => 'required|string',
+            // 'love_message'          => 'required|string',
+            // 'yes_message'           => 'required|string',
+            // 'no_message'            => 'required|string',
             'icon'                  => 'required|string',
             'primary_color'         => 'required|string',
             'secondary_color'       => 'required|string',
@@ -72,6 +72,10 @@ class CelebrationsController extends Controller
             'is_active'             => 'nullable|boolean',
             'is_featured'           => 'nullable|boolean',
         ]);
+
+        $validated['love_message']= '-';
+        $validated['yes_message']= '-';
+        $validated['no_message']= '-';
 
         $celebration = Celebration::create($validated);
 

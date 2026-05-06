@@ -101,28 +101,69 @@
                                 @enderror
                             </div>
 
+                            
+                    <!-- Step 5: Love Zone -->
+                    <!-- <div class="form-step" id="step-5" style="display: none;"> -->
+                        <div class="mb-4">
+                            <h5 class="mb-4 text-pink"><i class="bi bi-heart-pulse-fill"></i> Step 2: Love Zone</h5>
+                            <p class="text-muted mb-4">Share your deepest feelings (optional)</p>
+                            
                             <div class="mb-3">
-                                <label for="lock_message" class="form-label fw-semibold">
-                                    <i class="bi bi-lock"></i> Lock Message
+                                <label for="love_zone_title" class="form-label fw-semibold">
+                                    <i class="bi bi-heart-fill"></i> Love Zone Title
                                 </label>
                                 <input
                                     type="text"
-                                    id="lock_message"
-                                    name="lock_message"
-                                    class="form-control form-control-lg form-control-love @error('lock_message') is-invalid @enderror"
-                                    value="{{ old('lock_message') }}"
-                                    placeholder="Enter lock message (e.g. Hey pretty, what's the magic word? ❤️)"
-                                    required
+                                    id="love_zone_title"
+                                    name="love_zone_title"
+                                    class="form-control form-control-lg form-control-love @error('love_zone_title') is-invalid @enderror"
+                                    value="{{ old('love_zone_title') }}"
+                                    placeholder="e.g. You + Me = Forever 💕"
                                 >
-                                @error('lock_message')
+                                @error('love_zone_title')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="love_zone_message" class="form-label fw-semibold">
+                                    <i class="bi bi-chat-heart-fill"></i> Love Zone Message
+                                </label>
+                                <textarea
+                                    id="love_zone_message"
+                                    name="love_zone_message"
+                                    class="form-control form-control-lg form-control-love @error('love_zone_message') is-invalid @enderror"
+                                    rows="4"
+                                    placeholder="Share your love story..."
+                                >{{ old('love_zone_message') }}</textarea>
+                                @error('love_zone_message')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="love_zone_quote" class="form-label fw-semibold">
+                                    <i class="bi bi-quote"></i> Love Zone Quote
+                                </label>
+                                <textarea
+                                    id="love_zone_quote"
+                                    name="love_zone_quote"
+                                    class="form-control form-control-lg form-control-love @error('love_zone_quote') is-invalid @enderror"
+                                    rows="2"
+                                    placeholder="A special quote about your love..."
+                                >{{ old('love_zone_quote') }}</textarea>
+                                @error('love_zone_quote')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                         </div>
+                    <!-- </div> -->
+                            
+                        </div>
                     </div>
 
                     <!-- Step 2: Main Messages -->
-                    <div class="form-step" id="step-2" style="display: none;">
+                    <!-- <div class="form-step" id="step-2" style="display: none;">
                         <div class="mb-4">
                             <h5 class="mb-4 text-pink"><i class="bi bi-chat-heart-fill"></i> Step 2: Main Messages</h5>
                             <p class="text-muted mb-4">Craft the emotional heart of your celebration</p>
@@ -181,7 +222,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
 
                     <!-- Step 3: Design & Customization -->
                     <div class="form-step" id="step-3" style="display: none;">
@@ -329,7 +370,7 @@
                                     @enderror
                                 </div>
 
-                                <div class="col-md-6 mb-3">
+                                <!-- <div class="col-md-6 mb-3">
                                     <label for="personal_message" class="form-label fw-semibold">
                                         <i class="bi bi-chat-heart-fill"></i> Personal Message
                                     </label>
@@ -343,72 +384,16 @@
                                     @error('personal_message')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
-                                </div>
+                                </div> -->
                             </div>
                         </div>
                     </div>
 
-                    <!-- Step 5: Love Zone -->
-                    <div class="form-step" id="step-5" style="display: none;">
-                        <div class="mb-4">
-                            <h5 class="mb-4 text-pink"><i class="bi bi-heart-pulse-fill"></i> Step 5: Love Zone</h5>
-                            <p class="text-muted mb-4">Share your deepest feelings (optional)</p>
-                            
-                            <div class="mb-3">
-                                <label for="love_zone_title" class="form-label fw-semibold">
-                                    <i class="bi bi-heart-fill"></i> Love Zone Title
-                                </label>
-                                <input
-                                    type="text"
-                                    id="love_zone_title"
-                                    name="love_zone_title"
-                                    class="form-control form-control-lg form-control-love @error('love_zone_title') is-invalid @enderror"
-                                    value="{{ old('love_zone_title') }}"
-                                    placeholder="e.g. You + Me = Forever 💕"
-                                >
-                                @error('love_zone_title')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="love_zone_message" class="form-label fw-semibold">
-                                    <i class="bi bi-chat-heart-fill"></i> Love Zone Message
-                                </label>
-                                <textarea
-                                    id="love_zone_message"
-                                    name="love_zone_message"
-                                    class="form-control form-control-lg form-control-love @error('love_zone_message') is-invalid @enderror"
-                                    rows="4"
-                                    placeholder="Share your love story..."
-                                >{{ old('love_zone_message') }}</textarea>
-                                @error('love_zone_message')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="love_zone_quote" class="form-label fw-semibold">
-                                    <i class="bi bi-quote"></i> Love Zone Quote
-                                </label>
-                                <textarea
-                                    id="love_zone_quote"
-                                    name="love_zone_quote"
-                                    class="form-control form-control-lg form-control-love @error('love_zone_quote') is-invalid @enderror"
-                                    rows="2"
-                                    placeholder="A special quote about your love..."
-                                >{{ old('love_zone_quote') }}</textarea>
-                                @error('love_zone_quote')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
 
                     <!-- Step 6: Music -->
                     <div class="form-step" id="step-6" style="display: none;">
                         <div class="mb-4">
-                            <h5 class="mb-4 text-pink"><i class="bi bi-music-note-beamed"></i> Step 6: Music Playlist</h5>
+                            <h5 class="mb-4 text-pink"><i class="bi bi-music-note-beamed"></i> Step 5: Music Playlist</h5>
                             <p class="text-muted mb-4">Add songs that remind you of them (optional)</p>
                             
                             <div class="mb-3">
@@ -444,16 +429,8 @@
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
-                        </div>
-                    </div>
 
-                    <!-- Step 7: Gallery & Notes -->
-                    <div class="form-step" id="step-7" style="display: none;">
-                        <div class="mb-4">
-                            <h5 class="mb-4 text-pink"><i class="bi bi-chat-dots-fill"></i> Step 7: Main Message & Notes</h5>
-                            <p class="text-muted mb-4">Complete the storytelling (optional)</p>
-                            
-                            <div class="mb-4">
+                            <div class="mb-3">
                                 <label for="gallery_title" class="form-label fw-semibold">
                                     <i class="bi bi-frame"></i> Gallery Title
                                 </label>
@@ -469,8 +446,18 @@
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
+                        </div>
+                    </div>
 
-                            <div class="mb-4">
+                    <!-- Step 7: Gallery & Notes -->
+                    <div class="form-step" id="step-7" style="display: none;">
+                        <div class="mb-4">
+                            <h5 class="mb-4 text-pink"><i class="bi bi-chat-dots-fill"></i> Step 6: Main Message & Notes</h5>
+                            <p class="text-muted mb-4">Complete the storytelling (optional)</p>
+                            
+                            
+
+                            <!-- <div class="mb-4">
                                 <label for="main_message" class="form-label fw-semibold">
                                     <i class="bi bi-chat-left-heart-fill"></i> Main Message
                                 </label>
@@ -484,10 +471,10 @@
                                 @error('main_message')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
-                            </div>
+                            </div> -->
 
                             <div class="row">
-                                <div class="col-md-6 mb-3">
+                                <!-- <div class="col-md-6 mb-3">
                                     <label for="love_statement" class="form-label fw-semibold">
                                         <i class="bi bi-heart-fill"></i> Love Statement
                                     </label>
@@ -502,9 +489,9 @@
                                     @error('love_statement')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
-                                </div>
+                                </div> -->
 
-                                <div class="col-md-6 mb-3">
+                                <!-- <div class="col-md-6 mb-3">
                                     <label for="button_text" class="form-label fw-semibold">
                                         <i class="bi bi-hand-thumbs-up-fill"></i> Button Text
                                     </label>
@@ -519,12 +506,12 @@
                                     @error('button_text')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
-                                </div>
+                                </div> -->
                             </div>
 
                             <div class="mb-3">
                                 <label for="closing_message" class="form-label fw-semibold">
-                                    <i class="bi bi-chat-left-text-fill"></i> Closing Message
+                                    <i class="bi bi-chat-left-text-fill"></i> Note/Message
                                 </label>
                                 <textarea
                                     id="closing_message"
@@ -560,7 +547,7 @@
                     <!-- Step 8: Security & Status -->
                     <div class="form-step" id="step-8" style="display: none;">
                         <div class="mb-4">
-                            <h5 class="mb-4 text-pink"><i class="bi bi-shield-lock-fill"></i> Step 8: Security & Status</h5>
+                            <h5 class="mb-4 text-pink"><i class="bi bi-shield-lock-fill"></i> Step 7: Security & Status</h5>
                             <p class="text-muted mb-4">Final settings for your celebration</p>
                             
                             <!-- Password Protection -->
@@ -603,6 +590,24 @@
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
+
+                                        <div class="mb-3">
+                                <label for="lock_message" class="form-label fw-semibold">
+                                    <i class="bi bi-lock"></i> Lock Message
+                                </label>
+                                <input
+                                    type="text"
+                                    id="lock_message"
+                                    name="lock_message"
+                                    class="form-control form-control-lg form-control-love @error('lock_message') is-invalid @enderror"
+                                    value="{{ old('lock_message') }}"
+                                    placeholder="Enter lock message (e.g. Hey pretty, what's the magic word? ❤️)"
+                                    required
+                                >
+                                @error('lock_message')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
                                     </div>
                                 </div>
                             </div>
@@ -626,7 +631,7 @@
                                         </label>
                                     </div>
 
-                                    <div class="form-check form-switch">
+                                    <!-- <div class="form-check form-switch">
                                         <input 
                                             class="form-check-input" 
                                             type="checkbox" 
@@ -638,7 +643,7 @@
                                         <label class="form-check-label" for="is_featured">
                                             <strong>Featured</strong> - Show on homepage
                                         </label>
-                                    </div>
+                                    </div> -->
                                 </div>
                             </div>
                         </div>
